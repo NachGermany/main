@@ -27,10 +27,33 @@
   const mainNav = document.querySelector(".main-nav");
   const mobileNav = document.getElementById("mobileMenu");
   if (mainNav) {
-    mainNav.innerHTML = `<div class="nav-item"><a class="nav-trigger${isActive("/study")}" href="/study">Study</a><div class="mega-menu"><h3>Study in Germany</h3>${megaLinks("study")}<a class="mega-cta" href="https://calendly.com/nachgermany-com/germany-profile-assessment" target="_blank" rel="noopener noreferrer"><strong>Check your profile</strong><span>Free, practical route conversation</span></a></div></div><div class="nav-item"><a class="nav-trigger${isActive("/ausbildung")}" href="/ausbildung">Ausbildung</a><div class="mega-menu"><h3>Ausbildung in Germany</h3>${megaLinks("ausbildung")}</div></div><div class="nav-item"><a class="nav-trigger${isActive("/work")}" href="/work">Work</a><div class="mega-menu"><h3>Work in Germany</h3>${megaLinks("work")}</div></div><a class="nav-tools${isActive("/tools")}" href="/tools/">Free tools</a><a class="nav-pricing${isActive("/pricing")}" href="/pricing/">Pricing</a><a class="nav-signup" href="https://app.nachgermany.com/register.html">Sign up</a><a class="nav-login" href="https://app.nachgermany.com/login.html">Sign in</a>`;
+    const flyout = (key, label, href) => `<div class="nav-item"><button class="nav-trigger${isActive(href)}" type="button" aria-expanded="false" aria-controls="${key}Menu">${label}</button><div class="mega-menu" id="${key}Menu"><a class="mega-overview" href="${href}"><strong>${label} in Germany overview</strong><span>Explore the full route</span></a>${megaLinks(key)}${key === "study" ? '<a class="mega-cta" href="https://calendly.com/nachgermany-com/germany-profile-assessment" target="_blank" rel="noopener noreferrer"><strong>Check your profile</strong><span>Free, practical route conversation</span></a>' : ""}</div></div>`;
+    mainNav.innerHTML = `${flyout("study", "Study", "/study")}${flyout("ausbildung", "Ausbildung", "/ausbildung")}${flyout("work", "Work", "/work")}<a class="nav-tools${isActive("/tools")}" href="/tools/">Free tools</a><a class="nav-pricing${isActive("/pricing")}" href="/pricing/">Pricing</a><a class="nav-signup" href="https://app.nachgermany.com/register.html">Sign up</a><a class="nav-login" href="https://app.nachgermany.com/login.html">Sign in</a>`;
   }
   if (mobileNav) {
     mobileNav.innerHTML = `<a href="/study">Study</a><a href="/ausbildung">Ausbildung</a><a href="/work">Work</a><a class="mobile-tools" href="/tools/">Explore free tools</a><a href="/pricing/">Pricing</a><a class="mobile-signup" href="https://app.nachgermany.com/register.html">Sign up</a><a class="mobile-login" href="https://app.nachgermany.com/login.html">Sign in</a><a class="mobile-cta" href="https://calendly.com/nachgermany-com/germany-profile-assessment" target="_blank" rel="noopener noreferrer">Check your profile</a>`;
+  }
+
+  if (mainNav) {
+    mainNav.querySelectorAll(".nav-trigger").forEach(trigger => {
+      trigger.addEventListener("click", event => {
+        const item = event.currentTarget.closest(".nav-item");
+        const willOpen = !item.classList.contains("is-open");
+        mainNav.querySelectorAll(".nav-item").forEach(other => {
+          other.classList.remove("is-open");
+          other.querySelector(".nav-trigger").setAttribute("aria-expanded", "false");
+        });
+        item.classList.toggle("is-open", willOpen);
+        event.currentTarget.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+    document.addEventListener("click", event => {
+      if (mainNav.contains(event.target)) return;
+      mainNav.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("is-open");
+        item.querySelector(".nav-trigger").setAttribute("aria-expanded", "false");
+      });
+    });
   }
 
   const menuToggle = document.getElementById("menuToggle");

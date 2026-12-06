@@ -2215,13 +2215,11 @@ button:focus-visible {
   background: #252525;
 }
 
-/* Route pages hold the detailed guidance; the homepage stays an easy start. */
-.home-hero-simple ~ .how-section,
+/* Keep the homepage focused: show the journey, readiness checks and FAQs.
+   Redundant onboarding and unverified comparison/package sections stay off the homepage. */
 .home-hero-simple ~ .principles-section,
-.home-hero-simple ~ .risk-section,
 .home-hero-simple ~ .comparison-section,
-.home-hero-simple ~ .expert-section,
-.home-hero-simple ~ .faq-section {
+.home-hero-simple ~ .expert-section {
   display: none;
 }
 

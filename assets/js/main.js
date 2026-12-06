@@ -1,11 +1,59 @@
 (() => {
+  const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
+  const isActive = path => currentPath === path ? " active" : "";
+  const menuGroups = {
+    study: [
+      ["Am I eligible?", "/study#requirements", "Admission requirements", "Grades, tests and documents"],
+      ["APS verification", "/study#requirements", "Required for India and China", "Start early if it applies to you"],
+      ["Admission chance", "/tools/admission-chance/", "See where you stand", "A practical first-pass check"],
+      ["What will it cost?", "/tools/cost-of-living/", "Cost of living", "Build a monthly budget"],
+      ["Blocked account", "/tools/blocked-account/", "Your proof of funds", "Plan your financial evidence"],
+      ["The full path", "/study#process", "Application process", "Step by step, in order"]
+    ],
+    ausbildung: [
+      ["Explore the route", "/ausbildung#requirements", "Requirements", "Education, German and the role"],
+      ["Check your fit", "/tools/ausbildung-eligibility/", "Eligibility checker", "A useful first step"],
+      ["Plan your work", "/tools/ausbildung-salary/", "Salary calculator", "Estimate training pay"],
+      ["Compare paths", "/tools/ausbildung-vs-university/", "Ausbildung or university?", "Compare your options"]
+    ],
+    work: [
+      ["Find your route", "/work#requirements", "Work requirements", "Qualification, role and recognition"],
+      ["EU Blue Card", "/tools/blue-card/", "Eligibility checker", "Review the common conditions"],
+      ["Chancenkarte", "/tools/chancenkarte/", "Points calculator", "Prepare the information you need"],
+      ["Plan your income", "/tools/net-salary/", "Net salary calculator", "Estimate your take-home pay"]
+    ]
+  };
+  const megaLinks = (key) => menuGroups[key].map(([group, href, title, description]) => `<a href="${href}"><em>${group}</em><strong>${title}</strong><span>${description}</span></a>`).join("");
   const mainNav = document.querySelector(".main-nav");
   const mobileNav = document.getElementById("mobileMenu");
   if (mainNav) {
-    mainNav.innerHTML = '<a href="/">Home</a><a href="/study">Study in Germany</a><a href="/ausbildung">Ausbildung</a><a href="/work">Work in Germany</a><a href="/tools/chancenkarte/">Chancenkarte</a><a href="/profile/">About us</a><a class="nav-signup" href="https://app.nachgermany.com">Start your Germany journey →</a>';
+    const flyout = (key, label, href) => `<div class="nav-item"><button class="nav-trigger${isActive(href)}" type="button" aria-expanded="false" aria-controls="${key}Menu">${label}</button><div class="mega-menu" id="${key}Menu"><a class="mega-overview" href="${href}"><strong>${label} in Germany overview</strong><span>Explore the full route</span></a>${megaLinks(key)}${key === "study" ? '<a class="mega-cta" href="https://calendly.com/nachgermany-com/germany-profile-assessment" target="_blank" rel="noopener noreferrer"><strong>Check your profile</strong><span>Free, practical route conversation</span></a>' : ""}</div></div>`;
+    mainNav.innerHTML = `${flyout("study", "Study", "/study")}${flyout("ausbildung", "Ausbildung", "/ausbildung")}${flyout("work", "Work", "/work")}<a class="nav-tools${isActive("/tools")}" href="/tools/">Free tools</a><a class="nav-pricing${isActive("/pricing")}" href="/pricing/">Pricing</a><a class="nav-signup" href="https://app.nachgermany.com/register.html">Sign up</a><a class="nav-login" href="https://app.nachgermany.com/login.html">Sign in</a>`;
   }
   if (mobileNav) {
-    mobileNav.innerHTML = '<a href="/">Home</a><a href="/study">Study in Germany</a><a href="/ausbildung">Ausbildung</a><a href="/work">Work in Germany</a><a href="/tools/chancenkarte/">Chancenkarte</a><a href="/profile/">About us</a><a class="mobile-signup" href="https://app.nachgermany.com">Start your Germany journey →</a>';
+    mobileNav.innerHTML = `<a href="/study">Study</a><a href="/ausbildung">Ausbildung</a><a href="/work">Work</a><a class="mobile-tools" href="/tools/">Explore free tools</a><a href="/pricing/">Pricing</a><a class="mobile-signup" href="https://app.nachgermany.com/register.html">Sign up</a><a class="mobile-login" href="https://app.nachgermany.com/login.html">Sign in</a><a class="mobile-cta" href="https://calendly.com/nachgermany-com/germany-profile-assessment" target="_blank" rel="noopener noreferrer">Check your profile</a>`;
+  }
+
+  if (mainNav) {
+    mainNav.querySelectorAll(".nav-trigger").forEach(trigger => {
+      trigger.addEventListener("click", event => {
+        const item = event.currentTarget.closest(".nav-item");
+        const willOpen = !item.classList.contains("is-open");
+        mainNav.querySelectorAll(".nav-item").forEach(other => {
+          other.classList.remove("is-open");
+          other.querySelector(".nav-trigger").setAttribute("aria-expanded", "false");
+        });
+        item.classList.toggle("is-open", willOpen);
+        event.currentTarget.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+    document.addEventListener("click", event => {
+      if (mainNav.contains(event.target)) return;
+      mainNav.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("is-open");
+        item.querySelector(".nav-trigger").setAttribute("aria-expanded", "false");
+      });
+    });
   }
 
   const menuToggle = document.getElementById("menuToggle");
@@ -32,41 +80,6 @@
     mobileMenu.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", closeMobileMenu);
     });
-  }
-
-  const finder = document.querySelector("[data-pathway-finder]");
-  if (finder) {
-    const questions = [
-      ["What is your highest educational qualification?", ["Secondary School Certificate", "Vocational Qualification", "Bachelor's Degree", "Master's Degree", "PhD", "Other"]],
-      ["Which statement best describes your current situation?", ["I am currently studying.", "I have completed my education.", "I have professional work experience.", "I am looking for vocational training.", "I am looking for opportunities to continue my education."]],
-      ["What would you like to achieve in Germany?", ["Study at a German university.", "Start vocational training (Ausbildung).", "Find qualified employment.", "Explore the Chancenkarte.", "I am not sure yet. Help me find the right pathway."]]
-    ];
-    const answers = [];
-    const recommend = () => {
-      const goal = answers[2] || "";
-      if (goal.includes("university")) return ["Study in Germany", "A university pathway may be worth exploring. Check programme requirements, language evidence and how your qualification is assessed.", "/study"];
-      if (goal.includes("vocational")) return ["Ausbildung in Germany", "Vocational training may be a useful route to explore. Focus on German language preparation, occupations and training applications.", "/ausbildung"];
-      if (goal.includes("employment")) return ["Work in Germany", "A qualified-employment route may be relevant. Review recognition, experience and the requirements for your target profession.", "/work"];
-      if (goal.includes("Chancenkarte")) return ["Chancenkarte", "The opportunity-card route may be worth investigating. Review the current points and evidence requirements before you act.", "/tools/chancenkarte/"];
-      return ["More than one pathway may fit", "Your answers do not point to one clear route yet. Continue to the portal to organise your profile and explore the options in more detail.", "/tools/"];
-    };
-    const portalUrl = () => {
-      const [pathway] = recommend();
-      const params = new URLSearchParams({ education: answers[0] || "", situation: answers[1] || "", goal: answers[2] || "", pathway });
-      return `https://app.nachgermany.com/?${params.toString()}`;
-    };
-    const render = step => {
-      if (step === 3) {
-        const [pathway, explanation, link] = recommend();
-        finder.innerHTML = `<div class="finder-result"><span class="result-tag">Your suggested direction</span><h3>${pathway}</h3><p>${explanation}</p><a class="button button-red" href="${portalUrl()}">Continue to your application →</a><a class="text-link" href="${link}">Explore this pathway first →</a><p class="finder-disclaimer">This is an initial orientation only. It is not a formal eligibility, admission, employment or visa decision.</p></div>`;
-        return;
-      }
-      const [question, options] = questions[step];
-      finder.innerHTML = `<div class="finder-progress"><span>Step ${step + 1} of 3</span><i><b style="width:${((step + 1) / 3) * 100}%"></b></i></div><h3>${question}</h3><div class="answer-grid">${options.map(option => `<button type="button" data-answer="${option}">${option}</button>`).join("")}</div>${step ? '<div class="finder-controls"><button type="button" class="button button-secondary" data-back>Back</button><a href="https://app.nachgermany.com" class="text-link">Skip assessment →</a></div>' : '<div class="finder-controls"><span></span><a href="https://app.nachgermany.com" class="text-link">Skip assessment →</a></div>'}`;
-      finder.querySelectorAll("[data-answer]").forEach(button => button.addEventListener("click", () => { answers[step] = button.dataset.answer; render(step + 1); }));
-      finder.querySelector("[data-back]")?.addEventListener("click", () => render(step - 1));
-    };
-    render(0);
   }
 
   document.querySelectorAll("[data-carousel]").forEach(carousel => {

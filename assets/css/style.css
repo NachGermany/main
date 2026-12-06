@@ -2349,3 +2349,39 @@ button:focus-visible {
 
 @media (max-width: 900px) { .mega-menu { display: none !important; } .path-layout, .pricing-two-column { grid-template-columns: 1fr; } .info-grid { grid-template-columns: repeat(2, 1fr); } .pricing-grid { grid-template-columns: 1fr; max-width: 570px; } }
 @media (max-width: 700px) { .path-copy h1, .pricing-hero h1 { letter-spacing: -3px; } .path-copy .intro, .pricing-hero p { font-size: 16px; } .path-visual { min-height: 270px; } .path-visual-content { min-height: 210px; } .visual-title { font-size: 76px; } .info-grid { grid-template-columns: 1fr; } .info-card { min-height: 0; } .price-card { padding: 25px 20px; } }
+
+/* =========================================================
+   PRODUCT WORKSPACE PREVIEW
+========================================================= */
+.workspace-preview { padding: clamp(70px, 10vw, 125px) 0; background: var(--black); color: var(--white); }
+.workspace-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(330px, .85fr); gap: clamp(42px, 9vw, 130px); align-items: center; }
+.workspace-copy .section-label { color: var(--gold); }
+.workspace-copy h2 { max-width: 600px; margin: 0; font-size: clamp(40px, 5vw, 62px); letter-spacing: -3px; line-height: .98; }
+.workspace-copy > p { max-width: 620px; margin: 20px 0 0; color: #d3d3d3; font-size: 17px; line-height: 1.65; }
+.workspace-benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px 0; color: #f1f1f1; font-size: 13px; font-weight: 700; }
+.workspace-card { padding: 24px; border: 1px solid #454545; border-radius: var(--radius-md); background: #fff; color: var(--black); box-shadow: 15px 15px 0 rgba(215, 25, 32, .85); }
+.workspace-card-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding-bottom: 18px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 850; }
+.workspace-card-top b { padding: 5px 8px; border-radius: 99px; background: rgba(215,25,32,.1); color: var(--red); font-size: 10px; letter-spacing: .5px; text-transform: uppercase; }
+.workspace-progress { display: grid; gap: 5px; margin: 20px 0; font-size: 12px; }
+.workspace-progress strong { font-size: 18px; }
+.workspace-progress i { display: block; height: 7px; overflow: hidden; border-radius: 99px; background: var(--line); }
+.workspace-progress i b { display: block; width: 40%; height: 100%; border-radius: inherit; background: var(--red); }
+.workspace-steps { display: grid; gap: 13px; margin: 0 0 22px; padding: 0; list-style: none; }
+.workspace-steps li { display: flex; align-items: center; gap: 11px; color: #777; }
+.workspace-steps li > span { display: grid; width: 26px; height: 26px; flex: 0 0 26px; place-items: center; border: 1px solid var(--line); border-radius: 50%; font-size: 11px; font-weight: 900; }
+.workspace-steps li.complete > span { border-color: var(--black); background: var(--black); color: white; }
+.workspace-steps li.current > span { border-color: var(--red); color: var(--red); }
+.workspace-steps strong { display: block; color: var(--black); font-size: 13px; }
+.workspace-steps small { color: var(--muted); font-size: 11px; }
+.workspace-card > a { color: var(--red); font-size: 13px; font-weight: 850; }
+.verified-guidance { padding: clamp(65px, 9vw, 105px) 0; background: var(--cream); }
+.verified-guidance-inner { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(42px, 9vw, 130px); align-items: center; }
+.verified-guidance h2 { margin: 0; font-size: clamp(36px, 5vw, 58px); letter-spacing: -3px; line-height: 1; }
+.verified-guidance p { max-width: 590px; color: var(--muted); line-height: 1.7; }
+.source-card { display: grid; border: 1px solid #e3dfcd; background: var(--white); box-shadow: var(--shadow-sm); }
+.source-card div { display: grid; gap: 4px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.source-card div:last-child { border-bottom: 0; }
+.source-card span { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
+.source-card strong { font-size: 15px; }
+@media (max-width: 900px) { .workspace-layout, .verified-guidance-inner { grid-template-columns: 1fr; } .workspace-card { max-width: 580px; } }
+@media (max-width: 560px) { .workspace-benefits { grid-template-columns: 1fr; } .workspace-card { padding: 20px; box-shadow: 8px 8px 0 rgba(215,25,32,.85); } }

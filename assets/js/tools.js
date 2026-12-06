@@ -1,11 +1,5 @@
 /* NachGermany Tools: shared accessible form engine and transparent estimates. */
 (() => {
-  const TOOL_CONFIG = { lastUpdated: '2026-09-05', sources: { general: 'https://www.make-it-in-germany.com/en/' } };
-  const UNI_ASSIST_RULES = { firstApplicationFee: null, additionalApplicationFee: null, lastVerified: null };
-  const BLUE_CARD_RULES = { year: null, standardSalaryThreshold: null, shortageOccupationThreshold: null, lastVerified: null };
-  const CHANCENKARTE_RULES = { year: null, points: {}, thresholds: {}, lastVerified: null };
-  const FINANCIAL_REQUIREMENTS = { year: null, monthlyAmount: null, source: 'https://www.auswaertiges-amt.de/en/visa-service/215870-215870', lastVerified: null };
-  const TAX_RULES = { year: null, socialRate: null, averageTaxRate: null, lastVerified: null };
   const LIVING_CITIES = ['Berlin','Munich','Hamburg','Frankfurt','Cologne','Stuttgart','Karlsruhe','Hannover','Leipzig','Dresden'];
   const fields = {
     grade: [{key:'country',label:'Country of your qualification',type:'text',step:1},{key:'scale',label:'Grading scale (for example 0–100)',type:'number',step:1,min:1,max:100,stepValue:.1},{key:'highest',label:'Highest possible grade',type:'number',step:2,min:1,stepValue:.1},{key:'pass',label:'Lowest passing grade',type:'number',step:2,min:0,stepValue:.1},{key:'grade',label:'Your grade',type:'number',step:2,min:0,stepValue:.1}],
@@ -72,9 +66,9 @@
   }
   const slugMap={grade:'german-grade',ects:'ects',vpd:'vpd-grade',uni:'uni-assist-cost',admission:'admission-chance',english:'english-test',ielts:'ielts-score',toefl:'toefl-ielts',anabin:'anabin-checker',ausbildung:'ausbildung-eligibility',compare:'ausbildung-vs-university',ausSalary:'ausbildung-salary',salary:'net-salary',blue:'blue-card',chancenkarte:'chancenkarte',job:'job-seeker',blocked:'blocked-account',living:'cost-of-living',insurance:'health-insurance',residence:'permanent-residence'};
   function slugFor(key){return slugMap[key]||key;}
-  window.NachGermanyTools={TOOL_CONFIG,UNI_ASSIST_RULES,BLUE_CARD_RULES,CHANCENKARTE_RULES,FINANCIAL_REQUIREMENTS,TAX_RULES};
   render();
 })();
+
 
 
 
